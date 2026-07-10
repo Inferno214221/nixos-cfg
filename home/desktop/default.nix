@@ -47,6 +47,9 @@ in {
       handbrake
       picard
       sayonara
+      # eclipses.eclipse-java
+      (import ../../pkgs/wolips { inherit pkgs; })
+      slack
     ]) ++ (with pkgs.old.gnome; [ # Old Gnome Packages
       evince
       file-roller
