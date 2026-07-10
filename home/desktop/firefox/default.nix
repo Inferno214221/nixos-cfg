@@ -34,7 +34,7 @@
 
   programs.firefox = {
     enable = true;
-    configPath = "${config.xdg.configHome}/mozilla/firefox";
+    configPath = ".mozilla/firefox"; # ${config.xdg.configHome}
     package = pkgs.wrapFirefox pkgs.firefox-esr-unwrapped {
       extraPolicies = {
         CaptivePortal = false;
@@ -51,16 +51,16 @@
         };
       };
 
-      extraPrefs = ''
-        var {classes:Cc,interfaces:Ci,utils:Cu} = Components;
-        try {
-          Cu.import("resource:///modules/AboutNewTab.jsm");
-          var newTabURL = "file://${config.programs.firefox.configPath}/g9bnymtb.default/firefox-new-tab/index.html";
-          AboutNewTab.newTabURL = newTabURL;
-        } catch(e) {
-          Cu.reportError(e);
-        }
-      '';
+      # extraPrefs = ''
+      #   var {classes:Cc,interfaces:Ci,utils:Cu} = Components;
+      #   try {
+      #     Cu.import("resource:///modules/AboutNewTab.jsm");
+      #     var newTabURL = "file://${config.programs.firefox.configPath}/g9bnymtb.default/firefox-new-tab/index.html";
+      #     AboutNewTab.newTabURL = newTabURL;
+      #   } catch(e) {
+      #     Cu.reportError(e);
+      #   }
+      # '';
     };
     profiles."g9bnymtb.default" = {
       name = "Default";

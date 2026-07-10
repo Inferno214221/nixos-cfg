@@ -45,6 +45,8 @@ in {
       old-gnome.gedit
       rust-analyzer-nightly
       handbrake
+      picard
+      sayonara
     ]) ++ (with pkgs.old.gnome; [ # Old Gnome Packages
       evince
       file-roller

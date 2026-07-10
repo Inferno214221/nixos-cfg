@@ -161,6 +161,12 @@ in
       enable = true;
       nix-direnv.enable = true;
     };
+
+    cdemu = {
+      enable = true;
+      group = "cdrom";
+      gui = true;
+    };
   };
 
   users = {
@@ -169,7 +175,7 @@ in
     users.inferno214221 = {
       isNormalUser = true;
       description = "Inferno214221";
-      extraGroups = [ "networkmanager" "wheel" "docker" "plugdev" "adbusers" "postgres" "vboxusers" "dialout" ];
+      extraGroups = [ "networkmanager" "wheel" "docker" "plugdev" "adbusers" "postgres" "vboxusers" "dialout" "cdrom" ];
       # packages = with pkgs; [];
     };
   };
