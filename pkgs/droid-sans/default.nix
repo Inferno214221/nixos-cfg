@@ -1,4 +1,4 @@
-{ pkgs }:
+{ pkgs ? import <nixpkgs> {} }:
 
 pkgs.stdenvNoCC.mkDerivation {
   pname = "droid-sans-mono";
