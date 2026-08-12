@@ -40,6 +40,7 @@
       brasero
       zip
       whipper
+      flac
     ];
 
     sessionVariables = {
@@ -132,6 +133,13 @@
         user.email = "inferno214221@gmail.com";
         init.defaultBranch = "main";
         color.ui = true;
+        alias = {
+          "unstage" = "restore --staged";
+          "pop" = "stash pop";
+          "amend" = "commit --amend";
+          "log1" = "!git --no-pager log --oneline --reverse -n 25";
+          "force" = "push --force-with-lease";
+        };
       };
     };
 

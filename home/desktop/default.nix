@@ -1,6 +1,4 @@
-{ inputs, lib, config, pkgs, ... }: let
-  mkPkgGroup = import ../../util/pkg-group.nix { inherit pkgs lib; };
-in {
+{ inputs, lib, config, pkgs, ... }: {
   imports = [
     ./firefox
     ./gimp
@@ -47,6 +45,8 @@ in {
       handbrake
       picard
       sayonara
+      audacity
+      font-manager
       # eclipses.eclipse-java
       (import ../../pkgs/wolips { inherit pkgs; })
       slack

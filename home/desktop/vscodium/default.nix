@@ -30,6 +30,7 @@ with pkgs.unstable; {
       myriad-dreamin.tinymist
       llvm-vs-code-extensions.vscode-clangd
       anthropic.claude-code
+      ddorch.codium-devcontainer
     ]) ++ (with vscode-marketplace; [
       # redhat.java
       ms-python.python
