@@ -62,6 +62,14 @@ in {
     ]);
 
     file = {
+      template-dir = {
+        enable = true;
+        # Removes icons in home directory.
+        recursive = true;
+        source = ./templates;
+        target = "templates";
+      };
+
       gitkraken-theme = {
         enable = true;
         source = ./gitkraken/kali-dark.jsonc;

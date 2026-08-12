@@ -1,0 +1,3 @@
+{ inputs, lib, config, pkgs, ... }:
+{
+}

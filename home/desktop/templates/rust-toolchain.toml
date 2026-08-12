@@ -1,0 +1,4 @@
+[toolchain]
+channel = "nightly-2026-07-29"
+profile = "default"
+components = [ "rust-src", "llvm-tools-preview" ]
