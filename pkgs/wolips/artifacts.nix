@@ -9,7 +9,7 @@ pkgs.stdenv.mkDerivation {
 
   src = pkgs.fetchurl {
     url = "https://wocommunity.github.io/wolips/repository/artifacts.jar";
-    hash = "sha256-/nFFvRyBa9gqZudl6iAJR9Rx8ugyRoQAwws4HF/SRaU=";
+    hash = "sha256-WnRaWFhvGvmfkb54gV8cVnKR7hv9BCWF1oLKaWVh8GU=";
   };
 
   dontUnpack = true;

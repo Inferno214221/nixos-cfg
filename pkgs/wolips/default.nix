@@ -20,7 +20,9 @@
       hash = toSri (getProp artifact "download.checksum.sha-256");
     };
 
-    artifacts = (builtins.fromJSON (builtins.readFile (import ./artifacts.nix { inherit pkgs; }))).repository.artifacts.artifact;
+    artifacts = (builtins.fromJSON (builtins.readFile (
+      import ./artifacts.nix { inherit pkgs; }
+    ))).repository.artifacts.artifact;
     feature = findFirst (artifact: artifact."@classifier" == "org.eclipse.update.feature") artifacts;
   in [
     (plugins.buildEclipsePlugin {
