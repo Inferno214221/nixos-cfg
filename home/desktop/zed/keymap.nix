@@ -39,7 +39,7 @@
       ctrl-s = "workspace::Save";
       ctrl-shift-s = "workspace::SaveAs";
       ctrl-n = "workspace::NewFile";
-      ctrl-o = "workspace::OpenFiles";
+      ctrl-o = "workspace::Open";
       ctrl-shift-e = "tab_switcher::Toggle";
       # second chord for same action as ctrl+n
       ctrl-t = "workspace::NewFile";
@@ -56,6 +56,7 @@
       "ctrl-$" = "zed::OpenSettingsFile";
       ctrl-shift-n = "workspace::NewWindow";
       ctrl-shift-o = ["projects::OpenRecent" { create_new_window = false; }];
+      ctrl-shift-w = "workspace::CloseProject";
       ctrl-space = "file_finder::Toggle";
       ctrl-shift-space = "command_palette::Toggle";
 
@@ -72,6 +73,7 @@
       ctrl-u = "outline_panel::ToggleFocus";
       ctrl-g = "git_panel::ToggleFocus";
       ctrl-b = "debug_panel::ToggleFocus";
+      ctrl-shift-g = "git_graph::Open";
     };
   }
 
@@ -613,4 +615,42 @@
       ctrl-shift-p = "svg::OpenPreviewToTheSide";
     };
   }
+
+  {
+    context = "GitPanel || GitCommit > Editor";
+    bindings = {
+      ctrl-a = "git::Amend";
+      ctrl-b = "git::Branch";
+      ctrl-f = "git::Fetch";
+      ctrl-i = "git::Init";
+      ctrl-m = "git::Commit";
+      ctrl-p = "git::Push";
+      ctrl-s = "git::StageAll";
+    };
+  }
+
+  {
+    context = "GitGraph";
+    bindings = {
+      up = "menu::SelectPrevious";
+      down = "menu::SelectNext";
+      tab = "menu::SelectNext";
+      shift-tab = "menu::SelectPrevious";
+      enter = "git_graph::OpenCommitView";
+
+      ctrl-c = "git_graph::CopyCommitSha";
+      ctrl-f = "git_graph::FocusSearch";
+    };
+  }
+
+  {
+    context = "GitCommit > Editor";
+    bindings = {
+      escape = "menu::Cancel";
+      enter = "editor::Newline";
+      ctrl-enter = "git::Commit";
+    };
+  }
+
+  # stage one, unstage one (review changes), branch
 ]
