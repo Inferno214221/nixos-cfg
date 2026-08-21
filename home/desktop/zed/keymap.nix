@@ -640,17 +640,16 @@ in [
     };
   }
 
-  # {
-  #   context = "GitPanel || (GitCommit > Editor)";
-  #   bindings = {
-  #     ctrl-a = "git::Amend";
-  #     ctrl-m = "git::Commit";
-  #   };
-  # }
-
   {
     context = "GitPanel";
     bindings = {
+      ctrl-a = "git::Amend";
+      ctrl-f = "git::Fetch";
+      ctrl-i = "git::Init";
+      ctrl-m = "git::Commit";
+      ctrl-p = "git::Push";
+      ctrl-s = "git::StageFile";
+      ctrl-u = "git::UnstageFile";
       enter = "git::OpenFileDiff";
     };
   }
