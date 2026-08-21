@@ -56,20 +56,22 @@ in [
       ctrl-t = "workspace::NewFile";
       ctrl-shift-t = "pane::ReopenClosedItem";
       # DeploySearch opens cold; ToggleFocus is for in-bar cycling
-      ctrl-shift-f = "pane::DeploySearch";
+      ctrl-shift-f = "text_finder::Toggle";
+      ctrl-shift-h = ["pane::DeploySearch" { replace_enabled = true; }];
       # directional pane activation (no wrap-around)
       alt-up = "workspace::ActivatePaneUp";
       alt-down = "workspace::ActivatePaneDown";
       alt-right = "workspace::ActivatePaneRight";
       alt-left = "workspace::ActivatePaneLeft";
-      "ctrl-," = "zed::OpenSettings";
-      "ctrl-shift-," = "zed::OpenSettingsFile";
+      # "ctrl-," = "zed::OpenSettings";
+      # "ctrl-shift-," = "zed::OpenSettingsFile";
       "ctrl-$" = "zed::OpenSettingsFile";
       ctrl-shift-n = "workspace::NewWindow";
       ctrl-shift-o = ["projects::OpenRecent" { create_new_window = false; }];
       ctrl-shift-w = "workspace::CloseProject";
       ctrl-space = "file_finder::Toggle";
       ctrl-shift-space = "command_palette::Toggle";
+      ctrl-shift-u = "project_symbols::Toggle";
 
       ctrl-l = "workspace::ToggleLeftDock";
       "ctrl-;" = "workspace::ToggleRightDock";
@@ -102,14 +104,16 @@ in [
       right = "editor::MoveRight";
       ctrl-left = "editor::MoveToPreviousWordStart";
       ctrl-right = "editor::MoveToNextWordEnd";
+      ctrl-up = ["editor::MoveUpByLines" { lines = 5; }];
+      ctrl-down = ["editor::MoveDownByLines" { lines = 5; }];
       home = ["editor::MoveToBeginningOfLine" { stop_at_soft_wraps = true; stop_at_indent = true; }];
       end = ["editor::MoveToEndOfLine" { stop_at_soft_wraps = true; }];
       ctrl-home = "editor::MoveToStartOfExcerpt";
       ctrl-end = "editor::MoveToEndOfExcerpt";
-      pageup = "editor::MovePageUp";
-      pagedown = "editor::MovePageDown";
-      ctrl-up = "editor::ExpandExcerptsUp";
-      ctrl-down = "editor::ExpandExcerptsDown";
+      pageup = "editor::ScrollCursorBottom";
+      pagedown = "editor::ScrollCursorTop";
+      # ctrl-up = "editor::ExpandExcerptsUp";
+      # ctrl-down = "editor::ExpandExcerptsDown";
       ctrl-alt-enter = "editor::OpenExcerpts";
 
       # Selection — shift extends
@@ -119,12 +123,12 @@ in [
       shift-right = "editor::SelectRight";
       ctrl-shift-left = "editor::SelectToPreviousWordStart";
       ctrl-shift-right = "editor::SelectToNextWordEnd";
+      ctrl-shift-up = ["editor::SelectUpByLines" { lines = 5; }];
+      ctrl-shift-down = ["editor::SelectDownByLines" { lines = 5; }];
       shift-home = ["editor::SelectToBeginningOfLine" { stop_at_soft_wraps = true; stop_at_indent = true; }];
       shift-end = ["editor::SelectToEndOfLine" { stop_at_soft_wraps = true; }];
-      ctrl-shift-home = "editor::SelectToBeginning";
-      ctrl-shift-end = "editor::SelectToEnd";
-      shift-pageup = "editor::SelectPageUp";
-      shift-pagedown = "editor::SelectPageDown";
+      ctrl-shift-home = "editor::SelectToStartOfExcerpt";
+      ctrl-shift-end = "editor::SelectToEndOfExcerpt";
 
       # Cancel
       escape = "editor::Cancel";
@@ -147,10 +151,14 @@ in [
 
       # Selection helpers
       ctrl-a = "editor::SelectAll";
+      ctrl-shift-a = "editor::SelectAllMatches";
 
       # Indentation
       tab = "editor::Tab";
       shift-tab = "editor::Backtab";
+
+      ctrl-b = "editor::ToggleBookmark";
+      ctrl-shift-b = "editor::ViewBookmarks";
     };
   }
 
@@ -375,6 +383,14 @@ in [
     };
   }
 
+  {
+    context = "TextFinder";
+    bindings = {
+      ctrl-f = "text_finder::ToProjectSearch";
+      ctrl-shift-f = "text_finder::ToProjectSearch";
+    };
+  }
+
   # ---------------------------------------------------------------------------
   # MENU — picker results list navigation
   # (the scrollable items in any picker/context-menu)
@@ -431,7 +447,6 @@ in [
       ctrl-8 = ["pane::ActivateItem" 7];
       ctrl-9 = ["pane::ActivateItem" 8];
 
-      # split right (ctrl+& = ctrl+shift+7 alias)
       # "ctrl-\\" in JSONC is the string ctrl-\ (one backslash)
       "ctrl-\\" = "pane::SplitRight";
       "ctrl-&" = "pane::SplitRight";
@@ -681,8 +696,8 @@ in [
     // gitSeq "p" "git::Push"
     // gitSeq "r" "git::Diff"
     // gitSeq "s" "git::ToggleStaged"
-    // gitSeq "shift-s" "git::StageAll"
-    // gitSeq "shift-u" "git::UnstageAll";
+    // gitSeq "shift-s" "git::StageFile"
+    // gitSeq "shift-u" "git::UnstageFile";
   }
 
   {
