@@ -15,7 +15,18 @@
 #   Standard JSON formatters will strip them, breaking this file.
 #
 # =============================================================================
-{}: [
+{}: let
+  makeSeq = (shortcut: input: output: {
+    "${shortcut} ${input}" = output;
+    "${shortcut} ctrl-${input}" = output;
+  });
+  makeShiftSeq = (shortcut: input: output: {
+    "${shortcut} ${input}" = output;
+    "${shortcut} ctrl-${input}" = output;
+    "${shortcut} shift-${input}" = output;
+    "${shortcut} ctrl-shift-${input}" = output;
+  });
+in [
   # ---------------------------------------------------------------------------
   # GLOBAL — font size and fullscreen
   # (no "context" key — these bindings fire everywhere)
@@ -66,14 +77,13 @@
 
       ctrl-e = "editor::ToggleFocus";
       ctrl-p = "project_panel::ToggleFocus";
-      ctrl-j = "agent::ToggleFocus";
-      "ctrl-`" = "terminal_panel::Toggle";
+      "ctrl-#" = "agent::ToggleFocus";
+      "ctrl-`" = "terminal_panel::ToggleFocus";
       "ctrl-~" = "workspace::NewTerminal";
       "ctrl-shift-`" = "workspace::NewTerminal";
       ctrl-u = "outline_panel::ToggleFocus";
-      ctrl-g = "git_panel::ToggleFocus";
-      ctrl-b = "debug_panel::ToggleFocus";
-      ctrl-shift-g = "git_graph::Open";
+      ctrl-shift-g = "git_panel::ToggleFocus";
+      ctrl-d = "debug_panel::ToggleFocus";
     };
   }
 
@@ -178,8 +188,8 @@
       ctrl-escape = "pane::GoBack";
 
       f2 = "editor::Rename";
-      ctrl-d = "editor::GoToTypeDefinition";
-      ctrl-shift-d = "editor::GoToImplementation";
+      # ctrl-d = "editor::GoToTypeDefinition";
+      # ctrl-shift-d = "editor::GoToImplementation";
       ctrl-r = "editor::FindAllReferences";
       "ctrl-." = "editor::ToggleCodeActions";
       ctrl-i = "editor::OrganizeImports";
@@ -543,11 +553,10 @@
     bindings = {
       ctrl-n = ["agent::NewExternalAgentThread" { agent = "claude_code"; }];
       # ctrl-h = "agent::OpenHistory";
-      "ctrl-/" = "agent::AllowOnce";
-      "ctrl-\\" = "agent::AllowAlways";
-      "ctrl-?" = "agent::AllowAlways";
-      # no conflict with editor::ToggleCodeActions — AgentPanel and Editor&&mode==full are separate contexts
-      "ctrl-." = "agent::RejectOnce";
+      "alt-/" = "agent::AllowOnce";
+      "alt-\\" = "agent::AllowAlways";
+      "alt-?" = "agent::AllowAlways";
+      "alt-." = "agent::RejectOnce";
     };
   }
 
@@ -584,14 +593,14 @@
   # ---------------------------------------------------------------------------
   {
     context = "Editor";
-    bindings = {
-      "ctrl-k u" = "editor::ConvertToUpperCase";
-      "ctrl-k l" = "editor::ConvertToLowerCase";
-      "ctrl-k t" = "editor::ConvertToTitleCase";
-      "ctrl-k s" = "editor::ConvertToSentenceCase";
-      "ctrl-k c" = "editor::ConvertToSnakeCase";
-      "ctrl-k k" = "editor::ConvertToKebabCase";
-    };
+    bindings = let
+      caseSeq = makeSeq "ctrl-k";
+    in caseSeq "u" "editor::ConvertToUpperCase"
+    // caseSeq "l" "editor::ConvertToLowerCase"
+    // caseSeq "t" "editor::ConvertToTitleCase"
+    // caseSeq "s" "editor::ConvertToSentenceCase"
+    // caseSeq "c" "editor::ConvertToSnakeCase"
+    // caseSeq "k" "editor::ConvertToKebabCase";
   }
 
   # ---------------------------------------------------------------------------
@@ -616,16 +625,18 @@
     };
   }
 
+  # {
+  #   context = "GitPanel || (GitCommit > Editor)";
+  #   bindings = {
+  #     ctrl-a = "git::Amend";
+  #     ctrl-m = "git::Commit";
+  #   };
+  # }
+
   {
-    context = "GitPanel || GitCommit > Editor";
+    context = "GitPanel";
     bindings = {
-      ctrl-a = "git::Amend";
-      ctrl-b = "git::Branch";
-      ctrl-f = "git::Fetch";
-      ctrl-i = "git::Init";
-      ctrl-m = "git::Commit";
-      ctrl-p = "git::Push";
-      ctrl-s = "git::StageAll";
+      enter = "git::OpenFileDiff";
     };
   }
 
@@ -652,5 +663,46 @@
     };
   }
 
-  # stage one, unstage one (review changes), branch
+  {
+    context = "Workspace";
+    bindings = let
+      gitSeq = makeSeq "ctrl-g";
+    in gitSeq "k" ["action::Sequence" [
+      "git_panel::ToggleFocus"
+      "git_graph::Open"
+    ]]
+    // gitSeq "g" "git_graph::Open"
+    // gitSeq "a" "git::Amend"
+    // gitSeq "b" "git::Branch"
+    // gitSeq "d" "git::OpenFileDiff"
+    // gitSeq "f" "git::Fetch"
+    // gitSeq "i" "git::Init"
+    // gitSeq "m" "git::Commit"
+    // gitSeq "p" "git::Push"
+    // gitSeq "r" "git::Diff"
+    // gitSeq "s" "git::ToggleStaged"
+    // gitSeq "shift-s" "git::StageAll"
+    // gitSeq "shift-u" "git::UnstageAll";
+  }
+
+  {
+    context = "Editor";
+    bindings = let
+      jumpNextSeq = makeSeq "ctrl-j";
+      jumpPrevSeq = makeShiftSeq "ctrl-shift-j";
+    in jumpNextSeq "c" "editor::GoToHunk"
+    // jumpNextSeq "b" "editor::GoToNextBookmark"
+    // jumpNextSeq "d" "editor::GoToDefinition"
+    // jumpNextSeq "h" "editor::GoToHunk"
+    // jumpNextSeq "i" "editor::GoToImplementation"
+    // jumpNextSeq "l" "go_to_line::Toggle"
+    // jumpNextSeq "p" "editor::GoToDiagnostic"
+    // jumpNextSeq "r" "editor::GoToNextReference"
+    // jumpPrevSeq "shift-b" "editor::GoToPreviousBookmark"
+    // jumpPrevSeq "shift-c" "editor::GoToPreviousHunk"
+    // jumpPrevSeq "shift-d" "editor::GoToTypeDefinition"
+    // jumpPrevSeq "shift-h" "editor::GoToPreviousHunk"
+    // jumpPrevSeq "shift-p" "editor::GoToPreviousDiagnostic"
+    // jumpPrevSeq "shift-r" "editor::GoToPreviousReference";
+  }
 ]
