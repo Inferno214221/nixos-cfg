@@ -426,6 +426,17 @@
               font_weight = null;
             };
           };
+          accents = [
+            "#58B6FF"
+            "#EA9D6E"
+            "#D59FC1"
+            "#BDEE63"
+            "#BDA7D0"
+            "#FFC53D"
+            "#FFFFFF"
+            "#DAA499"
+            "#00BEE9"
+          ];
         };
       }
     ];
