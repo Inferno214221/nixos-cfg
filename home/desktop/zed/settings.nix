@@ -37,6 +37,7 @@
     vscode-icons = true;
     xml = true;
     lisette = true;
+    http = true;
   };
 
   # Behaviour
@@ -67,9 +68,10 @@
     entry_spacing = "standard";
   };
   git_panel = {
-    dock = "left";
-    default_width = 270.0;
+    dock = "right";
+    default_width = 350.0;
     tree_view = true;
+    group_by = "staging";
   };
   collaboration_panel = {
     dock = "left";
@@ -78,7 +80,7 @@
     dock = "right";
   };
   outline_panel = {
-    dock = "right";
+    dock = "left";
     auto_reveal_entries = true;
     indent_guides = {
       show = "always";

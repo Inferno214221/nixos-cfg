@@ -151,6 +151,7 @@
           "log1" = "!git --no-pager log --oneline --reverse -n 25";
           "force" = "push --force-with-lease";
         };
+        core.commentChar = ";";
       };
     };
 
