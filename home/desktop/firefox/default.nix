@@ -1,12 +1,6 @@
 { inputs, lib, config, pkgs, ... }:
 {
   home.file = {
-    kali-dark = {
-      enable = true;
-      source = ./kali-dark.css;
-      target = "${config.programs.firefox.configPath}/g9bnymtb.default/chrome/kali-dark.css";
-    };
-
     papirus = {
       enable = true;
       source = pkgs.fetchFromGitHub {
@@ -17,12 +11,6 @@
       };
       target = "${config.programs.firefox.configPath}/g9bnymtb.default/chrome/firefox-papirus-icon-theme";
     };
-
-    # firefox-new-tab = {
-    #   enable = true;
-    #   source = ./firefox-new-tab;
-    #   target = "${config.programs.firefox.configPath}/g9bnymtb.default/firefox-new-tab";
-    # };
 
     # simple-tab-groups-tweak = {
     #   enable = true;
@@ -50,17 +38,6 @@
           SkipOnboarding = true;
         };
       };
-
-      # extraPrefs = ''
-      #   var {classes:Cc,interfaces:Ci,utils:Cu} = Components;
-      #   try {
-      #     Cu.import("resource:///modules/AboutNewTab.jsm");
-      #     var newTabURL = "file://${config.programs.firefox.configPath}/g9bnymtb.default/firefox-new-tab/index.html";
-      #     AboutNewTab.newTabURL = newTabURL;
-      #   } catch(e) {
-      #     Cu.reportError(e);
-      #   }
-      # '';
     };
     profiles."g9bnymtb.default" = {
       name = "Default";
@@ -68,7 +45,20 @@
       # extensions
       userChrome = ''
         @import "./firefox-papirus-icon-theme/userChrome.css";
-        @import "./kali-dark.css";
+
+        :root {
+            --toolbar-background-color: #373949 !important;
+            --border-radius-medium: 5px !important;
+            --toolbarbutton-border-radius: 5px !important;
+            --panel-border-radius: 5px !important;
+            --panel-menuitem-border-radius: 5px !important;
+            --chrome-block-radius: 5px !important;
+        }
+
+        /* I don't remember what this does. */
+        #remoteBrowserTooltip {
+            display: none !important;
+        }
       '';
       extraConfig = ''
         pref("general.config.filename", "autoconfig.cfg");
