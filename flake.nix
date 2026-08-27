@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-26.05";
+    nixpkgs-ff.url = "nixpkgs/nixos-25.11";
     nixpkgs-old.url = "nixpkgs/nixos-22.05";
     nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
 
@@ -29,6 +30,7 @@
   outputs = {
     self,
     nixpkgs,
+    nixpkgs-ff,
     nixpkgs-old,
     nixpkgs-unstable,
     nix-vscode-extensions,
@@ -42,15 +44,24 @@
 
     pkgs = import nixpkgs {
       inherit system;
-      config.allowUnfree = true;
+      config = {
+        allowUnfree = true;
+        permittedInsecurePackages = [
+          "idea-oss-2025.3.4"
+        ];
+      };
     };
 
-    replaceInDesktop = import ./util/replace-in-desktop.nix { inherit pkgs; };
+    # replaceInDesktop = import ./util/replace-in-desktop.nix { inherit pkgs; };
 
     overlay-versions = final: prev: {
       old = import nixpkgs-old {
         inherit system;
         config.allowUnfree = true;
+      };
+
+      ff = import nixpkgs-ff {
+        inherit system;
       };
 
       unstable = import nixpkgs-unstable {

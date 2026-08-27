@@ -23,7 +23,7 @@
       delta
       ffmpeg
       imagemagick
-      yt-dlp
+      unstable.yt-dlp
       mp3gain
       pdftk
       pandoc
