@@ -75,7 +75,8 @@ in [
 
       ctrl-l = "workspace::ToggleLeftDock";
       "ctrl-;" = "workspace::ToggleRightDock";
-      "ctrl-'" = "workspace::MoveFocusedPanelToNextPosition";
+      "ctrl-'" = "workspace::MoveFocusedPanelToPrevPosition";
+      "ctrl-\"" = "workspace::MoveFocusedPanelToNextPosition";
 
       ctrl-e = "editor::ToggleFocus";
       ctrl-p = "project_panel::ToggleFocus";
@@ -719,5 +720,13 @@ in [
     // jumpPrevSeq "shift-h" "editor::GoToPreviousHunk"
     // jumpPrevSeq "shift-p" "editor::GoToPreviousDiagnostic"
     // jumpPrevSeq "shift-r" "editor::GoToPreviousReference";
+  }
+
+  {
+    context = "PasswordPrompt";
+    bindings = {
+      enter = "menu::Confirm";
+      escape = "menu::Cancel";
+    };
   }
 ]

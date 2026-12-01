@@ -6,7 +6,7 @@
     mutableUserKeymaps = false;
     userKeymaps = (import ./keymap.nix {});
 
-    mutableUserSettings = false;
+    mutableUserSettings = true;
     userSettings = (import ./settings.nix {});
 
     themes = (import ./themes.nix {});

@@ -38,6 +38,7 @@
     xml = true;
     lisette = true;
     http = true;
+    zig = true;
   };
 
   # Behaviour
@@ -55,13 +56,18 @@
   hide_mouse = "never";
   show_nav_history_buttons = false;
   tabs.show_diagnostics = "all";
+  file_scan_exclusions = [
+    "**/.git"
+    "**/.direnv"
+    "**/node_modules"
+  ];
 
   # Panels
   project_panel = {
     dock = "left";
     default_width = 270.0;
     hide_hidden = false;
-    hide_root = false;
+    hide_root = true;
     bold_folder_labels = false;
     indent_size = 15.0;
     file_icons = true;
