@@ -655,8 +655,10 @@ in [
       ctrl-m = "git::Commit";
       ctrl-s = "git::StageFile";
       ctrl-u = "git::UnstageFile";
+      ctrl-l = "git::ViewStash";
       ctrl-shift-s = "git::StageAll";
       ctrl-shift-p = "git::Push";
+      ctrl-shift-m = "git::ViewCommit";
       enter = "git::OpenFileDiff";
     };
   }
@@ -692,9 +694,10 @@ in [
     // gitSeq "m" "git::Commit"
     // gitSeq "r" "git::Diff"
     // gitSeq "s" "git::ToggleStaged"
-    // gitSeq "shift-p" "git::Push"
-    // gitSeq "shift-s" "git::StageFile"
-    // gitSeq "shift-u" "git::UnstageFile";
+    // gitSeq "l" "git::ViewStash";
+    # // gitSeq "shift-p" "git::Push"
+    # // gitSeq "shift-s" "git::StageFile"
+    # // gitSeq "shift-u" "git::UnstageFile";
   }
 
   {
