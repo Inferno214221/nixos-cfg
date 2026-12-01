@@ -28,7 +28,6 @@
   };
 
   outputs = {
-    self,
     nixpkgs,
     nixpkgs-ff,
     nixpkgs-old,
@@ -81,7 +80,7 @@
       nixos = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit system; };
         modules = [
-          ({ config, pkgs, ... }: { nixpkgs.overlays = [
+          ({ ... }: { nixpkgs.overlays = [
             overlay-versions
             overlay-desktop-entires
             overlay-pkg-tweaks
@@ -95,7 +94,7 @@
       "inferno214221" = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
         modules = [
-          ({ config, pkgs, ... }: { nixpkgs.overlays = [
+          ({ ... }: { nixpkgs.overlays = [
             overlay-versions
             overlay-desktop-entires
             overlay-old-gnome
