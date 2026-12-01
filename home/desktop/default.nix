@@ -27,8 +27,8 @@
       vista-fonts
       baobab
       pear-desktop
-      jetbrains.idea-oss # TODO: configure theme, keybinds, extensions, etc...
-      jetbrains.datagrip
+      # jetbrains.idea-oss # TODO: configure theme, keybinds, extensions, etc...
+      # jetbrains.datagrip
       android-studio
       libreoffice # TODO: compact theme, papirus icons, keybinds
       chromium
