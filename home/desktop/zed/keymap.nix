@@ -33,6 +33,7 @@ in [
   # ---------------------------------------------------------------------------
   {
     bindings = {
+      escape = "menu::Cancel";
       f11 = "zed::ToggleFullScreen";
       "ctrl-=" = ["zed::IncreaseBufferFontSize" { persist = false; }];
       "ctrl-+" = ["zed::IncreaseBufferFontSize" { persist = false; }];
@@ -98,6 +99,10 @@ in [
   {
     context = "Editor";
     bindings = {
+      enter = "editor::Newline";
+      shift-enter = "editor::Newline";
+      ctrl-enter = "menu::Confirm";
+
       # Navigation — move cursor
       up = "editor::MoveUp";
       down = "editor::MoveDown";
@@ -163,6 +168,13 @@ in [
     };
   }
 
+  {
+    context = "Editor && mode == single_line";
+    bindings = {
+      enter = "menu::Confirm";
+    };
+  }
+
   # ---------------------------------------------------------------------------
   # EDITOR (mode == full) — text insertion and search open
   # Enter is guarded here to prevent firing in search bar inputs and rename
@@ -171,8 +183,6 @@ in [
   {
     context = "Editor && mode == full";
     bindings = {
-      enter = "editor::Newline";
-      shift-enter = "editor::Newline";
       # insert newline below without moving cursor
       ctrl-enter = ["workspace::SendKeystrokes" "enter up end"];
 
@@ -315,7 +325,7 @@ in [
       tab = "search::SelectNextMatch";
       shift-tab = "search::SelectPreviousMatch";
       enter = "search::SelectNextMatch";
-      shift-enter = "editor::Newline";
+      # shift-enter = "editor::Newline";
     };
   }
 
@@ -362,13 +372,13 @@ in [
   # shift-enter = insert newline in query (multi-line regex support)
   # The !in_replace guard targets the query input only; replace field has its own block.
   # ---------------------------------------------------------------------------
-  {
-    context = "ProjectSearchBar && !in_replace > Editor";
-    bindings = {
-      enter = "menu::Confirm";
-      shift-enter = "editor::Newline";
-    };
-  }
+  # {
+  #   context = "ProjectSearchBar && !in_replace > Editor";
+  #   bindings = {
+  #     enter = "menu::Confirm";
+  #     shift-enter = "editor::Newline";
+  #   };
+  # }
 
   # ---------------------------------------------------------------------------
   # PROJECT SEARCH BAR — replace field only
@@ -401,8 +411,8 @@ in [
     bindings = {
       up = "menu::SelectPrevious";
       down = "menu::SelectNext";
-      enter = "menu::Confirm";
-      escape = "menu::Cancel";
+      # enter = "menu::Confirm";
+      # escape = "menu::Cancel";
       tab = "menu::SelectNext";
       shift-tab = "menu::SelectPrevious";
     };
@@ -417,10 +427,10 @@ in [
   {
     context = "Picker > Editor";
     bindings = {
-      escape = "menu::Cancel";
+      # escape = "menu::Cancel";
       up = "menu::SelectPrevious";
       down = "menu::SelectNext";
-      enter = "menu::Confirm";
+      # enter = "menu::Confirm";
       tab = "picker::ConfirmCompletion";
     };
   }
@@ -518,12 +528,12 @@ in [
   # menu::Confirm signals "accept this value" to the panel — editor::Newline is
   # wrong here because single-line editors reject literal newlines silently.
   # ---------------------------------------------------------------------------
-  {
-    context = "ProjectPanel > Editor";
-    bindings = {
-      enter = "menu::Confirm";
-    };
-  }
+  # {
+  #   context = "ProjectPanel > Editor";
+  #   bindings = {
+  #     enter = "menu::Confirm";
+  #   };
+  # }
 
   # ---------------------------------------------------------------------------
   # AGENT COMPOSE AREA (AcpThread > Editor) — send and newline
@@ -549,14 +559,14 @@ in [
   # still fires enter-to-confirm-completion when the popup is open.
   # Without this guard, enter here would override completion confirm.
   # ---------------------------------------------------------------------------
-  {
-    context = "AcpThread > Editor && !showing_completions";
-    use_key_equivalents = true;
-    bindings = {
-      # enter inserts newline (send is ctrl+enter above)
-      enter = "editor::Newline";
-    };
-  }
+  # {
+  #   context = "AcpThread > Editor && !showing_completions";
+  #   use_key_equivalents = true;
+  #   bindings = {
+  #     # enter inserts newline (send is ctrl+enter above)
+  #     enter = "editor::Newline";
+  #   };
+  # }
 
   # ---------------------------------------------------------------------------
   # AGENT PANEL — panel-level actions
@@ -670,14 +680,14 @@ in [
     };
   }
 
-  {
-    context = "GitCommit > Editor";
-    bindings = {
-      escape = "menu::Cancel";
-      enter = "editor::Newline";
-      ctrl-enter = "git::Commit";
-    };
-  }
+  # {
+  #   context = "GitCommit > Editor";
+  #   bindings = {
+  #     escape = "menu::Cancel";
+  #     enter = "editor::Newline";
+  #     ctrl-enter = "git::Commit";
+  #   };
+  # }
 
   {
     context = "Workspace";
@@ -722,11 +732,11 @@ in [
     // jumpPrevSeq "shift-r" "editor::GoToPreviousReference";
   }
 
-  {
-    context = "PasswordPrompt";
-    bindings = {
-      enter = "menu::Confirm";
-      escape = "menu::Cancel";
-    };
-  }
+  # {
+  #   context = "PasswordPrompt";
+  #   bindings = {
+  #     enter = "menu::Confirm";
+  #     escape = "menu::Cancel";
+  #   };
+  # }
 ]
