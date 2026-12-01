@@ -245,19 +245,20 @@ in
 
   location = location.coords;
 
+  # All disabled temporarily to reduce build times and size.
   virtualisation = {
     docker = {
-      enable = true;
+      enable = false;
       # setSocketVariable = true;
     };
 
     podman = {
-      enable = true;
+      enable = false;
       # dockerCompat = true;
     };
 
     virtualbox.host = {
-      enable = true;
+      enable = false;
       enableExtensionPack = true;
     };
   };
