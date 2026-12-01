@@ -10,6 +10,7 @@
     "${shortcut} ctrl-shift-${input}" = output;
   });
 in [
+  # General
   {
     bindings = {
       escape = "menu::Cancel";
@@ -18,6 +19,16 @@ in [
       "ctrl-+" = ["zed::IncreaseBufferFontSize" { persist = false; }];
       "ctrl--" = ["zed::DecreaseBufferFontSize" { persist = false; }];
       ctrl-0 = ["zed::ResetBufferFontSize" { persist = false; }];
+    };
+  }
+
+  {
+    context = "menu";
+    bindings = {
+      up = "menu::SelectPrevious";
+      down = "menu::SelectNext";
+      tab = "menu::SelectNext";
+      shift-tab = "menu::SelectPrevious";
     };
   }
 
@@ -66,6 +77,35 @@ in [
   }
 
   {
+    context = "Pane";
+    bindings = {
+      ctrl-tab = "pane::ActivateNextItem";
+      ctrl-shift-tab = "pane::ActivatePreviousItem";
+
+      ctrl-1 = ["pane::ActivateItem" 0];
+      ctrl-2 = ["pane::ActivateItem" 1];
+      ctrl-3 = ["pane::ActivateItem" 2];
+      ctrl-4 = ["pane::ActivateItem" 3];
+      ctrl-5 = ["pane::ActivateItem" 4];
+      ctrl-6 = ["pane::ActivateItem" 5];
+      ctrl-7 = ["pane::ActivateItem" 6];
+      ctrl-8 = ["pane::ActivateItem" 7];
+      ctrl-9 = ["pane::ActivateItem" 8];
+
+      "ctrl-\\" = "pane::SplitRight";
+      "ctrl-&" = "pane::SplitRight";
+
+      "ctrl-|" = "pane::SplitDown";
+
+      ctrl-w = ["pane::CloseActiveItem" { close_pinned = false; }];
+
+      alt-c = "search::ToggleCaseSensitive";
+      alt-w = "search::ToggleWholeWord";
+      alt-r = "search::ToggleRegex";
+    };
+  }
+
+  {
     context = "Editor";
     bindings = {
       escape = "editor::Cancel";
@@ -81,7 +121,10 @@ in [
       ctrl-right = "editor::MoveToNextWordEnd";
       ctrl-up = ["editor::MoveUpByLines" { lines = 5; }];
       ctrl-down = ["editor::MoveDownByLines" { lines = 5; }];
-      home = ["editor::MoveToBeginningOfLine" { stop_at_soft_wraps = true; stop_at_indent = true; }];
+      home = ["editor::MoveToBeginningOfLine" {
+        stop_at_soft_wraps = true;
+        stop_at_indent = true;
+      }];
       end = ["editor::MoveToEndOfLine" { stop_at_soft_wraps = true; }];
       ctrl-home = "editor::MoveToStartOfExcerpt";
       ctrl-end = "editor::MoveToEndOfExcerpt";
@@ -100,15 +143,24 @@ in [
       ctrl-shift-right = "editor::SelectToNextWordEnd";
       ctrl-shift-up = ["editor::SelectUpByLines" { lines = 5; }];
       ctrl-shift-down = ["editor::SelectDownByLines" { lines = 5; }];
-      shift-home = ["editor::SelectToBeginningOfLine" { stop_at_soft_wraps = true; stop_at_indent = true; }];
+      shift-home = ["editor::SelectToBeginningOfLine" {
+        stop_at_soft_wraps = true;
+        stop_at_indent = true;
+      }];
       shift-end = ["editor::SelectToEndOfLine" { stop_at_soft_wraps = true; }];
       ctrl-shift-home = "editor::SelectToStartOfExcerpt";
       ctrl-shift-end = "editor::SelectToEndOfExcerpt";
 
       backspace = "editor::Backspace";
       delete = "editor::Delete";
-      ctrl-backspace = ["editor::DeleteToPreviousWordStart" { ignore_newlines = false; ignore_brackets = false; }];
-      ctrl-delete = ["editor::DeleteToNextWordEnd" { ignore_newlines = false; ignore_brackets = false; }];
+      ctrl-backspace = ["editor::DeleteToPreviousWordStart" {
+        ignore_newlines = false;
+        ignore_brackets = false;
+      }];
+      ctrl-delete = ["editor::DeleteToNextWordEnd" {
+        ignore_newlines = false;
+        ignore_brackets = false;
+      }];
       alt-backspace = "editor::DeleteToPreviousSubwordStart";
       alt-delete = "editor::DeleteToNextSubwordEnd";
 
@@ -127,14 +179,6 @@ in [
 
       ctrl-b = "editor::ToggleBookmark";
       ctrl-shift-b = "editor::ViewBookmarks";
-    };
-  }
-
-  {
-    # Single-Line Editor (Prompts)
-    context = "Editor && mode == single_line";
-    bindings = {
-      enter = "menu::Confirm";
     };
   }
 
@@ -172,51 +216,23 @@ in [
   }
 
   {
-    context = "Editor && showing_completions";
+    # Single-Line Editor (Prompts)
+    context = "Editor && mode == single_line";
     bindings = {
-      tab = "editor::ComposeCompletion";
-      enter = "editor::ConfirmCompletionReplace";
+      enter = "menu::Confirm";
     };
   }
 
   {
-    context = "Editor && (showing_code_actions || showing_completions)";
+    context = "Picker > Editor";
     bindings = {
-      up = "editor::ContextMenuPrevious";
-      down = "editor::ContextMenuNext";
+      up = "menu::SelectPrevious";
+      down = "menu::SelectNext";
+      tab = "picker::ConfirmCompletion";
     };
   }
 
-  {
-    context = "Editor && showing_code_actions";
-    bindings = {
-      enter = "editor::ConfirmCodeAction";
-      tab = "editor::ContextMenuNext";
-      shift-tab = "editor::ContextMenuPrevious";
-    };
-  }
-
-  {
-    context = "Editor && renaming";
-    bindings = {
-      enter = "editor::ConfirmRename";
-    };
-  }
-
-  {
-    context = "Editor && in_snippet && has_next_tabstop && !showing_completions";
-    bindings = {
-      tab = "editor::NextSnippetTabstop";
-    };
-  }
-
-  {
-    context = "Editor && in_snippet && has_previous_tabstop && !showing_completions";
-    bindings = {
-      shift-tab = "editor::PreviousSnippetTabstop";
-    };
-  }
-
+  # Find/Replace
   {
     context = "BufferSearchBar";
     bindings = {
@@ -245,6 +261,14 @@ in [
   }
 
   {
+    context = "TextFinder";
+    bindings = {
+      ctrl-f = "text_finder::ToProjectSearch";
+      ctrl-shift-f = "text_finder::ToProjectSearch";
+    };
+  }
+
+  {
     context = "ProjectSearchBar";
     bindings = {
       escape = "project_search::ToggleFocus";
@@ -262,62 +286,7 @@ in [
     };
   }
 
-  {
-    context = "TextFinder";
-    bindings = {
-      ctrl-f = "text_finder::ToProjectSearch";
-      ctrl-shift-f = "text_finder::ToProjectSearch";
-    };
-  }
-
-  {
-    context = "menu";
-    bindings = {
-      up = "menu::SelectPrevious";
-      down = "menu::SelectNext";
-      tab = "menu::SelectNext";
-      shift-tab = "menu::SelectPrevious";
-    };
-  }
-
-  {
-    context = "Picker > Editor";
-    bindings = {
-      up = "menu::SelectPrevious";
-      down = "menu::SelectNext";
-      tab = "picker::ConfirmCompletion";
-    };
-  }
-
-  {
-    context = "Pane";
-    bindings = {
-      ctrl-tab = "pane::ActivateNextItem";
-      ctrl-shift-tab = "pane::ActivatePreviousItem";
-
-      ctrl-1 = ["pane::ActivateItem" 0];
-      ctrl-2 = ["pane::ActivateItem" 1];
-      ctrl-3 = ["pane::ActivateItem" 2];
-      ctrl-4 = ["pane::ActivateItem" 3];
-      ctrl-5 = ["pane::ActivateItem" 4];
-      ctrl-6 = ["pane::ActivateItem" 5];
-      ctrl-7 = ["pane::ActivateItem" 6];
-      ctrl-8 = ["pane::ActivateItem" 7];
-      ctrl-9 = ["pane::ActivateItem" 8];
-
-      "ctrl-\\" = "pane::SplitRight";
-      "ctrl-&" = "pane::SplitRight";
-
-      "ctrl-|" = "pane::SplitDown";
-
-      ctrl-w = ["pane::CloseActiveItem" { close_pinned = false; }];
-
-      alt-c = "search::ToggleCaseSensitive";
-      alt-w = "search::ToggleWholeWord";
-      alt-r = "search::ToggleRegex";
-    };
-  }
-
+  # Panels
   {
     context = "ProjectPanel";
     bindings = {
@@ -353,13 +322,10 @@ in [
   }
 
   {
-    context = "AcpThread > Editor";
+    context = "Terminal";
     bindings = {
-      ctrl-enter = "agent::Chat";
-      shift-enter = "editor::Newline";
-      # paste without markdown formatting
-      ctrl-shift-v = "agent::PasteRaw";
-      ctrl-shift-enter = "agent::SendImmediately";
+      ctrl-shift-c = "terminal::Copy";
+      ctrl-shift-v = "terminal::Paste";
     };
   }
 
@@ -383,36 +349,13 @@ in [
   }
 
   {
-    context = "Terminal";
+    context = "AcpThread > Editor";
     bindings = {
-      ctrl-shift-c = "terminal::Copy";
-      ctrl-shift-v = "terminal::Paste";
-    };
-  }
-
-  {
-    context = "Editor";
-    bindings = let
-      caseSeq = makeSeq "ctrl-k";
-    in caseSeq "u" "editor::ConvertToUpperCase"
-    // caseSeq "l" "editor::ConvertToLowerCase"
-    // caseSeq "t" "editor::ConvertToTitleCase"
-    // caseSeq "s" "editor::ConvertToSentenceCase"
-    // caseSeq "c" "editor::ConvertToSnakeCase"
-    // caseSeq "k" "editor::ConvertToKebabCase";
-  }
-
-  {
-    context = "Editor && extension == md";
-    bindings = {
-      ctrl-shift-p = "markdown::OpenPreviewToTheSide";
-    };
-  }
-
-  {
-    context = "Editor && extension == svg";
-    bindings = {
-      ctrl-shift-p = "svg::OpenPreviewToTheSide";
+      ctrl-enter = "agent::Chat";
+      shift-enter = "editor::Newline";
+      # paste without markdown formatting
+      ctrl-shift-v = "agent::PasteRaw";
+      ctrl-shift-enter = "agent::SendImmediately";
     };
   }
 
@@ -447,6 +390,7 @@ in [
     };
   }
 
+  # Git Combos
   {
     context = "Workspace";
     bindings = let
@@ -470,6 +414,7 @@ in [
     # // gitSeq "shift-u" "git::UnstageFile";
   }
 
+  # Jump Combos
   {
     context = "Editor";
     bindings = let
@@ -489,5 +434,79 @@ in [
     // jumpPrevSeq "shift-h" "editor::GoToPreviousHunk"
     // jumpPrevSeq "shift-p" "editor::GoToPreviousDiagnostic"
     // jumpPrevSeq "shift-r" "editor::GoToPreviousReference";
+  }
+
+  # "Kase" Combos
+  {
+    context = "Editor";
+    bindings = let
+      caseSeq = makeSeq "ctrl-k";
+    in caseSeq "u" "editor::ConvertToUpperCase"
+    // caseSeq "l" "editor::ConvertToLowerCase"
+    // caseSeq "t" "editor::ConvertToTitleCase"
+    // caseSeq "s" "editor::ConvertToSentenceCase"
+    // caseSeq "c" "editor::ConvertToSnakeCase"
+    // caseSeq "k" "editor::ConvertToKebabCase";
+  }
+
+  # Editor Actions
+  {
+    context = "Editor && (showing_code_actions || showing_completions)";
+    bindings = {
+      up = "editor::ContextMenuPrevious";
+      down = "editor::ContextMenuNext";
+    };
+  }
+
+  {
+    context = "Editor && showing_completions";
+    bindings = {
+      tab = "editor::ComposeCompletion";
+      enter = "editor::ConfirmCompletionReplace";
+    };
+  }
+
+  {
+    context = "Editor && showing_code_actions";
+    bindings = {
+      enter = "editor::ConfirmCodeAction";
+      tab = "editor::ContextMenuNext";
+      shift-tab = "editor::ContextMenuPrevious";
+    };
+  }
+
+  {
+    context = "Editor && renaming";
+    bindings = {
+      enter = "editor::ConfirmRename";
+    };
+  }
+
+  {
+    context = "Editor && in_snippet && has_next_tabstop && !showing_completions";
+    bindings = {
+      tab = "editor::NextSnippetTabstop";
+    };
+  }
+
+  {
+    context = "Editor && in_snippet && has_previous_tabstop && !showing_completions";
+    bindings = {
+      shift-tab = "editor::PreviousSnippetTabstop";
+    };
+  }
+
+  {
+    context = "Editor && extension == md";
+    bindings = {
+      ctrl-shift-p = "markdown::OpenPreviewToTheSide";
+    };
+  }
+
+  {
+    context = "Editor && extension == svg";
+    bindings = {
+      ctrl-shift-p = "svg::OpenPreviewToTheSide";
+    };
   }
 ]
