@@ -47,16 +47,14 @@
       sayonara
       audacity
       font-manager
-      # eclipses.eclipse-java
-      (import ../../pkgs/wolips { inherit pkgs; })
       slack
+      # ff.eclipses.eclipse-java
+      (import ../../pkgs/wolips { pkgs = ff; })
     ]) ++ (with pkgs.old.gnome; [ # Old Gnome Packages
       evince
       file-roller
       gnome-system-monitor
       gnome-disk-utility
-    ]) ++ (with pkgs.unstable; [ # Unstable Packages
-      # Placeholder
     # ]) ++ ([ # My Packages
     #   (pkgs.callPackage ./xfce/dynamic-workspaces.nix { inherit pkgs; })
     ]);
