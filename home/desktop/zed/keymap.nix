@@ -325,7 +325,6 @@ in [
       tab = "search::SelectNextMatch";
       shift-tab = "search::SelectPreviousMatch";
       enter = "search::SelectNextMatch";
-      # shift-enter = "editor::Newline";
     };
   }
 
@@ -411,8 +410,6 @@ in [
     bindings = {
       up = "menu::SelectPrevious";
       down = "menu::SelectNext";
-      # enter = "menu::Confirm";
-      # escape = "menu::Cancel";
       tab = "menu::SelectNext";
       shift-tab = "menu::SelectPrevious";
     };
@@ -427,10 +424,8 @@ in [
   {
     context = "Picker > Editor";
     bindings = {
-      # escape = "menu::Cancel";
       up = "menu::SelectPrevious";
       down = "menu::SelectNext";
-      # enter = "menu::Confirm";
       tab = "picker::ConfirmCompletion";
     };
   }
@@ -680,15 +675,6 @@ in [
     };
   }
 
-  # {
-  #   context = "GitCommit > Editor";
-  #   bindings = {
-  #     escape = "menu::Cancel";
-  #     enter = "editor::Newline";
-  #     ctrl-enter = "git::Commit";
-  #   };
-  # }
-
   {
     context = "Workspace";
     bindings = let
@@ -731,12 +717,4 @@ in [
     // jumpPrevSeq "shift-p" "editor::GoToPreviousDiagnostic"
     // jumpPrevSeq "shift-r" "editor::GoToPreviousReference";
   }
-
-  # {
-  #   context = "PasswordPrompt";
-  #   bindings = {
-  #     enter = "menu::Confirm";
-  #     escape = "menu::Cancel";
-  #   };
-  # }
 ]
