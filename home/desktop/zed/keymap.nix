@@ -326,6 +326,7 @@ in [
     bindings = {
       ctrl-shift-c = "terminal::Copy";
       ctrl-shift-v = "terminal::Paste";
+      ctrl-d = ["terminal::SendKeystroke" "ctrl-d"];
     };
   }
 
@@ -333,7 +334,7 @@ in [
     context = "AgentPanel";
     bindings = {
       ctrl-n = ["agent::NewExternalAgentThread" { agent = "claude_code"; }];
-      # ctrl-h = "agent::OpenHistory";
+      # alt-h = "agents_sidebar::ToggleThreadSwitcher";
       "alt-/" = "agent::AllowOnce";
       "alt-\\" = "agent::AllowAlways";
       "alt-?" = "agent::AllowAlways";

@@ -39,6 +39,7 @@
     lisette = true;
     http = true;
     zig = true;
+    kotlin = true;
   };
 
   # Behaviour
@@ -102,7 +103,7 @@
     font_family = "MesloLGS NF";
   };
   agent = {
-    sidebar_side = "right";
+    threads_sidebar.sidebar_side = "right";
     dock = "right";
     show_turn_stats = true;
     play_sound_when_agent_done = "always";
