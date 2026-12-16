@@ -2,36 +2,36 @@
 {
   home = {
     packages = with pkgs; [
-      old-gimp-with-plugins
-      old.gimpPlugins.gap
-      old.gimpPlugins.gmic
-      old.gimpPlugins.bimp
-      old.gimpPlugins.resynthesizer
+      gimp
+      # old.gimpPlugins.gap
+      # old.gimpPlugins.gmic
+      # old.gimpPlugins.bimp
+      # old.gimpPlugins.resynthesizer
     ];
-    
+
     file = {
       splash = {
         enable = true;
         source = ./gimp-splash.png;
-        target = ".config/GIMP/2.10/splashes/gimp-splash.png";
+        target = ".config/GIMP/3.2/splashes/gimp-splash.png";
       };
 
       gimprc = {
         enable = true;
         source = ./gimprc;
-        target = ".config/GIMP/2.10/gimprc";
+        target = ".config/GIMP/3.2/gimprc";
       };
 
-      menurc = {
+      shortcutsrc = {
         enable = true;
-        source = ./menurc;
-        target = ".config/GIMP/2.10/menurc";
+        source = ./shortcutsrc;
+        target = ".config/GIMP/3.2/shortcutsrc";
       };
 
       toolrc = {
         enable = true;
         source = ./toolrc;
-        target = ".config/GIMP/2.10/toolrc";
+        target = ".config/GIMP/3.2/toolrc";
       };
     };
   };

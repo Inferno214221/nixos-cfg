@@ -2,23 +2,26 @@
 # 
 # This is your personal gimprc file.  Any variable defined in this file takes
 # precedence over the value defined in the system-wide gimprc:
-# /nix/store/bj16iy5dw2x3fvc60qi7yf343if8bayx-gimp-2.10.36/etc/gimp/2.0/gimprc
+# /nix/store/y0r3hxpj8z5wsrbhz9l6518w84kv1jb6-gimp-3.2.8/etc/gimp/3.0/gimprc
 # Most values can be set within GIMP by changing some options in the
 # Preferences dialog.
 
+(prev-language "Australian English")
+(config-version "3.2.8")
 (import-raw-plug-in "${gimp_plug_in_dir}/plug-ins/file-raw-placeholder/file-raw-placeholder")
 (monitor-yresolution 98)
 (toolbox-groups no)
 (theme "System")
-(icon-theme "Symbolic-High-Contrast")
-(icon-size theme)
+(override-theme-icon-size yes)
 (fill-options
-    (style solid)
+    (style fg-color)
+    (custom-style solid-color)
     (antialias yes)
     (feather no)
     (feather-radius 10))
 (stroke-options
-    (style solid)
+    (style fg-color)
+    (custom-style solid-color)
     (antialias yes)
     (feather no)
     (feather-radius 10)
