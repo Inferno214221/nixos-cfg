@@ -2,7 +2,7 @@
   description = "Inferno214221's System Flake";
 
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-26.05";
+    nixpkgs.url = "nixpkgs/nixos-26.11";
     nixpkgs-ff.url = "nixpkgs/nixos-25.11";
     nixpkgs-old.url = "nixpkgs/nixos-22.05";
     nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
@@ -13,7 +13,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -24,10 +24,14 @@
 
     grub2-themes.url = "github:vinceliuice/grub2-themes";
 
-    mine.url = "github:inferno214221/my-pkgs";
+    mine = {
+      url = "github:inferno214221/my-pkgs";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
+    self,
     nixpkgs,
     nixpkgs-ff,
     nixpkgs-old,

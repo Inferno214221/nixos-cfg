@@ -50,6 +50,7 @@
       slack
       # ff.eclipses.eclipse-java
       (import ../../pkgs/wolips { pkgs = ff; })
+      mine.music-player
     ]) ++ (with pkgs.old.gnome; [ # Old Gnome Packages
       evince
       file-roller

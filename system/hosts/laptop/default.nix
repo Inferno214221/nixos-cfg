@@ -15,9 +15,6 @@
     initrd = {
       availableKernelModules = [ "xhci_pci" "thunderbolt" "vmd" "ahci" "nvme" "usb_storage" "usbhid" "sd_mod" ];
       kernelModules = [];
-      # Start Plymouth Earlier
-      systemd.enable = true;
-      verbose = false;
     };
 
     kernelModules = [ "kvm-intel" ];

@@ -3,7 +3,7 @@
   programs.rofi = {
     enable = true;
     theme = ./kali-dark.rasi;
-    extraConfig = {
+    settings = {
       drun-match-fields = "name";
       drun-display-format = "{name}";
       disable-history = false;
