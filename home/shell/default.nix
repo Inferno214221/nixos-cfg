@@ -41,6 +41,8 @@
       zip
       whipper
       flac
+      dvdplusrwtools
+      dvdbackup
     ];
 
     sessionVariables = {

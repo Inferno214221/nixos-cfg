@@ -23,12 +23,12 @@
   base_keymap = "None";
   auto_update = false;
   auto_install_extensions = {
-    clean-vscode-icons = true;
     codebook = true;
     git-firefly = true;
     html = true;
+    http = true;
     java = true;
-    material-icon-theme = true;
+    kotlin = true;
     nix = true;
     php = true;
     sql = true;
@@ -36,10 +36,7 @@
     typst = true;
     vscode-icons = true;
     xml = true;
-    lisette = true;
-    http = true;
     zig = true;
-    kotlin = true;
   };
 
   # Behaviour

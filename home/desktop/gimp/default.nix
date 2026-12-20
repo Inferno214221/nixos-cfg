@@ -26,6 +26,7 @@
         enable = true;
         source = ./shortcutsrc;
         target = ".config/GIMP/3.2/shortcutsrc";
+        force = true;
       };
 
       toolrc = {
