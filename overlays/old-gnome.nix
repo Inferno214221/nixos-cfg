@@ -1,9 +1,9 @@
 final: prev: {
-  old-gnome.gedit = prev.old.gnome.gedit.overrideAttrs (oldAttrs: {
+  old-gnome.gedit = prev.pinned.v22.gnome.gedit.overrideAttrs (oldAttrs: {
     preFixup = ''
       gappsWrapperArgs+=(
         # Add old version to GIO_EXTRA_MODULES to fix access to trash:// and other gvfs.
-        --prefix GIO_EXTRA_MODULES : "${prev.old.gnome.gvfs}/lib/gio/modules"
+        --prefix GIO_EXTRA_MODULES : "${prev.pinned.v22.gnome.gvfs}/lib/gio/modules"
       )
     '';
 
@@ -12,15 +12,15 @@ final: prev: {
     '';
   });
 
-  old-gnome.nautilus = prev.old.gnome.nautilus.overrideAttrs (oldAttrs: {
+  old-gnome.nautilus = prev.pinned.v22.gnome.nautilus.overrideAttrs (oldAttrs: {
     preFixup = ''
       gappsWrapperArgs+=(
         # Add old version to GIO_EXTRA_MODULES to fix access to trash:// and other gvfs.
-        --prefix GIO_EXTRA_MODULES : "${prev.old.gnome.gvfs}/lib/gio/modules"
+        --prefix GIO_EXTRA_MODULES : "${prev.pinned.v22.gnome.gvfs}/lib/gio/modules"
 
         # Thumbnailers (Copied from 22.05 nautilus derivation).
-        --prefix XDG_DATA_DIRS : "${prev.old.gdk-pixbuf}/share"
-        --prefix XDG_DATA_DIRS : "${prev.old.librsvg}/share"
+        --prefix XDG_DATA_DIRS : "${prev.pinned.v22.gdk-pixbuf}/share"
+        --prefix XDG_DATA_DIRS : "${prev.pinned.v22.librsvg}/share"
 
         # Use new version to fix crash when encountering *.mjs files.
         --prefix XDG_DATA_DIRS : "${prev.shared-mime-info}/share"

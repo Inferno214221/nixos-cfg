@@ -367,11 +367,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797401397,
-        "narHash": "sha256-PtHMLWapY4SHzvaXjsNGG5EnWiinQbYYiKYsJewfKn0=",
+        "lastModified": 1797476233,
+        "narHash": "sha256-EO3SLLJVxMbrjWMOIfjz+cWyXZpW0XObRriz7SDVe4w=",
         "owner": "inferno214221",
         "repo": "music-player",
-        "rev": "a45b6959ba4596116bb136c4959a800d7ebabe19",
+        "rev": "b003f11a27a9b361f4f54d020dc853becad36215",
         "type": "github"
       },
       "original": {
@@ -485,22 +485,7 @@
         "type": "github"
       }
     },
-    "nixpkgs-ff": {
-      "locked": {
-        "lastModified": 1782847189,
-        "narHash": "sha256-twXPFqFsrrY5r28Zh7Homgcp2gUMBgQ6WDS98Q/3xFI=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "b6018f87da91d19d0ab4cf979885689b469cdd41",
-        "type": "github"
-      },
-      "original": {
-        "id": "nixpkgs",
-        "ref": "nixos-25.11",
-        "type": "indirect"
-      }
-    },
-    "nixpkgs-old": {
+    "nixpkgs-22": {
       "locked": {
         "lastModified": 1685573264,
         "narHash": "sha256-Zffu01pONhs/pqH07cjlF10NnMDLok8ix5Uk4rhOnZQ=",
@@ -512,6 +497,21 @@
       "original": {
         "id": "nixpkgs",
         "ref": "nixos-22.05",
+        "type": "indirect"
+      }
+    },
+    "nixpkgs-25": {
+      "locked": {
+        "lastModified": 1782847189,
+        "narHash": "sha256-twXPFqFsrrY5r28Zh7Homgcp2gUMBgQ6WDS98Q/3xFI=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "b6018f87da91d19d0ab4cf979885689b469cdd41",
+        "type": "github"
+      },
+      "original": {
+        "id": "nixpkgs",
+        "ref": "nixos-25.11",
         "type": "indirect"
       }
     },
@@ -551,8 +551,8 @@
         "mine": "mine",
         "nix-vscode-extensions": "nix-vscode-extensions",
         "nixpkgs": "nixpkgs_2",
-        "nixpkgs-ff": "nixpkgs-ff",
-        "nixpkgs-old": "nixpkgs-old",
+        "nixpkgs-22": "nixpkgs-22",
+        "nixpkgs-25": "nixpkgs-25",
         "nixpkgs-unstable": "nixpkgs-unstable"
       }
     },

@@ -14,7 +14,7 @@
       gitkraken
       shotwell
       xcape
-      discord
+      unstable.discord
       # sayonara
       # thunderbird
       vlc
@@ -43,15 +43,15 @@
       old-gnome.gedit
       rust-analyzer-nightly
       handbrake
-      picard
+      pinned.v25.picard
       sayonara
       audacity
       font-manager
       slack
       # ff.eclipses.eclipse-java
-      (import ../../pkgs/wolips { pkgs = ff; })
+      (import ../../pkgs/wolips { pkgs = pinned.v25; })
       mine.music-player
-    ]) ++ (with pkgs.old.gnome; [ # Old Gnome Packages
+    ]) ++ (with pkgs.pinned.v22.gnome; [ # Old Gnome Packages
       evince
       file-roller
       gnome-system-monitor

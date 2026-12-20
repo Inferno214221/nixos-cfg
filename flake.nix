@@ -3,8 +3,8 @@
 
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-26.11";
-    nixpkgs-ff.url = "nixpkgs/nixos-25.11";
-    nixpkgs-old.url = "nixpkgs/nixos-22.05";
+    nixpkgs-25.url = "nixpkgs/nixos-25.11";
+    nixpkgs-22.url = "nixpkgs/nixos-22.05";
     nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
 
     nix-vscode-extensions = {
@@ -33,8 +33,8 @@
   outputs = {
     self,
     nixpkgs,
-    nixpkgs-ff,
-    nixpkgs-old,
+    nixpkgs-25,
+    nixpkgs-22,
     nixpkgs-unstable,
     nix-vscode-extensions,
     home-manager,
@@ -58,13 +58,15 @@
     # replaceInDesktop = import ./util/replace-in-desktop.nix { inherit pkgs; };
 
     overlay-versions = final: prev: {
-      old = import nixpkgs-old {
-        inherit system;
-        config.allowUnfree = true;
-      };
+      pinned = {
+        v22 = import nixpkgs-22 {
+          inherit system;
+          config.allowUnfree = true;
+        };
 
-      ff = import nixpkgs-ff {
-        inherit system;
+        v25 = import nixpkgs-25 {
+          inherit system;
+        };
       };
 
       unstable = import nixpkgs-unstable {
